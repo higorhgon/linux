@@ -49,6 +49,15 @@
 	};
 };
 
+/*
+ * BCM43452 (14e4:47ab, seen on an N69), module "hans": the ADT
+ * pci-bridge1/wlan names wlan-pcie,bcm4345, the IPSW's firmware C-43452.
+ * Its Bluetooth on UART1 is not described yet.
+ */
+&wifi0 {
+	compatible = "pci14e4,47ab";
+};
+
 &framebuffer0 {
 	power-domains = <&ps_disp0 &ps_mipi_dsi>;
 };
