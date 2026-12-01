@@ -2099,6 +2099,14 @@ static int brcmf_pcie_read_otp(struct brcmf_pciedev_info *devinfo)
 	switch (devinfo->ci->chip) {
 	case BRCM_CC_4345_CHIP_ID:
 		/*
+		 * The BCM43452 (rev 8) of the iPhone SE stops answering once
+		 * the host has switched ChipCommon to its OTP: its firmware
+		 * then traps 0.2 s after it starts. Leave that OTP alone; the
+		 * firmware is then found by the board type alone.
+		 */
+		if (devinfo->ci->chiprev >= 8)
+			return 0;
+		/*
 		 * Apple BCM4345 OTP is shadowed in ChipCommon from 0x800 with
 		 * Apple's records starting at 0x8c0 for 0x172 bytes (0xb9
 		 * 16-bit words). Keep the record optional so a missing Apple
